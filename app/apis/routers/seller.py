@@ -32,16 +32,5 @@ async def login_seller(
 
 
 @router.get("/dashboard")
-async def get_dashboard(
-    token: Annotated[str, Depends(oauth2_scheme)], session: SessionDepends
-) -> Seller:
-    data = decode_access_token(token)
-
-    if data is None:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid access token"
-        )
-
-    seller = await session.get(Seller, data["user"]["id"])
-
-    return seller
+async def get_dashboard(session: SessionDepends) -> Seller:
+    pass
