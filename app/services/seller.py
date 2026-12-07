@@ -1,13 +1,14 @@
-from datetime import datetime, timedelta
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.utils import generate_access_token
 
 from ..apis.schemas.seller import SellerCreate
-from ..config import security_settings
+from ..core.password import (
+    hash_password,
+    verify_password,
+)
 from ..database.models import Seller
-from ..utilities.password import hash_password, verify_password
-from ..utilities.access_token import generate_access_token
 
 
 class SellerService:
@@ -16,7 +17,7 @@ class SellerService:
 
     async def add(self, create_seller: SellerCreate) -> Seller:
         result = await self.session.execute(
-            select(Seller).where(Seller.email == create_seller.email)  # type: ignore
+            select(Seller).where(Seller.email == create_seller.email)
         )
         existing_user = result.scalar()
 
@@ -27,7 +28,7 @@ class SellerService:
             )
 
         new_seller = Seller(
-            **create_seller.model_dump(exclude=["password"]),  # type: ignore
+            **create_seller.model_dump(exclude=["password"]),
             password_hash=hash_password(create_seller.password),
         )
 
@@ -47,7 +48,12 @@ class SellerService:
                 detail="seller email or password incorrect",
             )
         token = generate_access_token(
-            data={"user": {"name": seller.name, "id": seller.id}}
+            data={
+                "user": {
+                    "name": seller.name,
+                    "id": seller.id,
+                }
+            }
         )
 
         return token

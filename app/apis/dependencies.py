@@ -7,7 +7,7 @@ from app.database.models import Seller
 from app.database.session import get_session
 from app.services.seller import SellerService
 from app.services.shipment import ShipmentService
-from app.utilities.access_token import decode_access_token
+from app.utils import decode_access_token
 
 from ..core.security import oauth2_scheme
 
@@ -39,10 +39,9 @@ def get_seller_service(session: SessionDepends):
 
 
 # sellerDep
-
 sellerDepends = Annotated[Seller, Depends(get_current_seller)]
 
-# shipmentservice depends
+# shipmentservie depends
 ServiceDep = Annotated[ShipmentService, Depends(get_shipment_service)]
 
 # sellerservice depends

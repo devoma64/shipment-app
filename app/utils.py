@@ -2,10 +2,11 @@ from datetime import datetime, timedelta
 
 import jwt
 
-from ..config import security_settings
+from app.config import security_settings
 
 
 def generate_access_token(data: dict, expiry: timedelta = timedelta(days=1)) -> str:
+
     token = jwt.encode(
         payload={
             **data,

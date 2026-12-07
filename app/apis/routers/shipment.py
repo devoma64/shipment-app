@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 
 from ...database.models import Shipment
-from ..dependencies import ServiceDep
+from ..dependencies import ServiceDep, sellerDepends
 from ..schemas.shipment import ShipmentCreate, ShipmentRead, ShipmentUpdate
 
 router = APIRouter(prefix="/shipment", tags=["Shipment"])
@@ -18,7 +18,9 @@ async def get_shipment(id: int, service: ServiceDep):
 
 
 @router.post("/")
-async def create_shipment(shipment: ShipmentCreate, service: ServiceDep) -> Shipment:
+async def create_shipment(
+    oauth: sellerDepends, shipment: ShipmentCreate, service: ServiceDep
+) -> Shipment:
     return await service.add(shipment)
 
 

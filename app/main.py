@@ -12,5 +12,5 @@ app.include_router(master_router)
 @app.get("/apis_docs", include_in_schema=False)
 async def get_api_docs():
     return get_scalar_api_reference(
-        openapi_url=app.openapi_url, title="SHIPMENT API APIS"
+        openapi_url=app.openapi_url, title="SHIPMENT API DOCUMENTATION..."
     )

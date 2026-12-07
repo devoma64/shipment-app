@@ -7,9 +7,6 @@ from app.apis.dependencies import SellerServiceDepend, SessionDepends
 from app.apis.schemas.seller import SellerCreate, SellerRead
 from app.database.models import Seller
 
-from ...core.security import oauth2_scheme
-from ...utilities.access_token import decode_access_token
-
 router = APIRouter(prefix="/seller", tags=["Seller"])
 
 
@@ -31,6 +28,14 @@ async def login_seller(
     }
 
 
-@router.get("/dashboard")
-async def get_dashboard(session: SessionDepends) -> Seller:
-    pass
+# @router.get("/dashboard")
+# async def get_dashboard(
+#     token: Annotated[str, Depends(oauth2_scheme)], session: SessionDepends
+# ) -> dict:
+#     data = decode_access_token(token)
+#     if data is None:
+#         raise HTTPException(
+#             status_code=status.HTTP_404_NOT_FOUND, detail="Invalid Access Token."
+#         )
+
+#     return data
